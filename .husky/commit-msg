@@ -1,4 +1,13 @@
 #!/bin/sh
-. "$(dirname "$0")/_/husky.sh"
+
+# husky 설치(npm install)나 Node.js(npx)가 없는 PC에서도 커밋이 막히지 않도록,
+# 검사 도구가 없으면 경고만 출력하고 commitlint 검사를 건너뛴다.
+HUSKY_SH="$(dirname "$0")/_/husky.sh"
+if [ ! -f "$HUSKY_SH" ] || ! command -v npx >/dev/null 2>&1; then
+  echo "husky: Node.js(npx) 또는 husky가 설치되지 않아 커밋 메시지 검사(commitlint)를 건너뜁니다." >&2
+  exit 0
+fi
+
+. "$HUSKY_SH"
 
 npx --no -- commitlint -x $(npm root -g)/@commitlint/config-conventional --edit
