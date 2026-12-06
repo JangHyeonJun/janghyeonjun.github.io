@@ -1,0 +1,27 @@
+{%- comment -%}
+  PDF 슬라이드 뷰어 (PDF.js 기반)
+  사용법: {% include embed/pdf.html src='/assets/pdf/파일.pdf' title='발표 제목' %}
+{%- endcomment -%}
+{%- assign pdf_src = include.src | relative_url -%}
+{%- assign pdf_title = include.title | default: 'PDF' -%}
+<div class="pdf-viewer" data-src="{{ pdf_src }}" tabindex="0" role="region" aria-label="{{ pdf_title | escape }} 슬라이드 뷰어 (← → 키로 넘기기)">
+<div class="pdf-stage">
+<canvas class="pdf-canvas" aria-hidden="true"></canvas>
+<div class="pdf-status"></div>
+<button type="button" class="pdf-hit pdf-hit-prev" data-action="prev" aria-label="이전 슬라이드"><i class="fas fa-chevron-left"></i></button>
+<button type="button" class="pdf-hit pdf-hit-next" data-action="next" aria-label="다음 슬라이드"><i class="fas fa-chevron-right"></i></button>
+</div>
+<div class="pdf-progress"><div class="pdf-progress-bar"></div></div>
+<div class="pdf-toolbar">
+<button type="button" class="pdf-btn" data-action="first" aria-label="처음 슬라이드"><i class="fas fa-angle-double-left"></i></button>
+<button type="button" class="pdf-btn" data-action="prev" aria-label="이전 슬라이드"><i class="fas fa-angle-left"></i></button>
+<span class="pdf-counter"><input type="number" class="pdf-page-input" min="1" value="1" aria-label="슬라이드 번호"><span class="pdf-total"></span></span>
+<button type="button" class="pdf-btn" data-action="next" aria-label="다음 슬라이드"><i class="fas fa-angle-right"></i></button>
+<button type="button" class="pdf-btn" data-action="last" aria-label="마지막 슬라이드"><i class="fas fa-angle-double-right"></i></button>
+<span class="pdf-spacer"></span>
+<a class="pdf-btn" href="{{ pdf_src }}" download aria-label="PDF 다운로드" title="PDF 다운로드"><i class="fas fa-download"></i></a>
+<a class="pdf-btn" href="{{ pdf_src }}" target="_blank" rel="noopener" aria-label="새 탭에서 열기" title="새 탭에서 열기"><i class="fas fa-external-link-alt"></i></a>
+<button type="button" class="pdf-btn" data-action="fullscreen" aria-label="전체 화면" title="전체 화면 (F)"><i class="fas fa-expand"></i></button>
+</div>
+</div>
+<script src="{{ '/assets/js/pdf-viewer.js' | relative_url }}" defer></script>

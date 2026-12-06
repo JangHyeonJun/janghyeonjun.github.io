@@ -11,14 +11,7 @@ mermaid: false # 표생성 지원도구
 
 ## 태초마을로 돌아가자 - 게임서버 스터디 발표(1)
 
-<div style="position: relative; width: 100%; padding-bottom: 84%; height: 0; overflow: hidden;">
-    <iframe 
-        src="https://www.slideshare.net/slideshow/embed_code/key/doE3NJz4vNHOqr?hostedIn=slideshare&page=upload" 
-        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;" 
-        allowfullscreen>
-    </iframe>
-</div>
-.
+{% include embed/pdf.html src='/assets/pdf/game-server-study-01-back-to-taecho.pdf' title='태초마을로 돌아가자' %}
 
 게임서버 스터디에서 발표했던 PPT
 저연차, 비전공자 또는 현업 개발자를 대상으로 제작하였다.
