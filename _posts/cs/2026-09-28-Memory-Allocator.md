@@ -3,7 +3,10 @@ title: "Memory Allocator - 게임서버 스터디 발표(2)"
 categories: [CS]
 tags: [cs, memory, allocation] # 소문자 작성 필요
 pin: false # 홈화면 고정
-image: # /path/image 를 입력하면 포스트 상단에 이미지가 추가됨
+image: # 홈 화면 카드·링크 공유 미리보기용 썸네일
+  path: /assets/img/posts/game-server-study-02-memory-allocator.png
+  alt: Memory Allocator 발표 표지
+  hide_in_post: true # 본문 상단에는 표시하지 않음 (아래 슬라이드 첫 장과 중복)
 math: false # 수식
 mermaid: false # 표생성 지원도구
 ---
