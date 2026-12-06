@@ -280,6 +280,26 @@
       display: none;
     }
   }
+
+  /* 아주 좁은 화면: 툴바가 넘치지 않게 새 탭 버튼을 숨기고 간격을 줄인다 */
+  @media (max-width: 400px) {
+    .pdf-toolbar {
+      gap: 0;
+      padding: 0.35rem 0.25rem;
+    }
+
+    .pdf-toolbar a[target='_blank'] {
+      display: none;
+    }
+
+    .pdf-counter {
+      margin: 0 0.2rem;
+    }
+
+    .pdf-page-input {
+      width: 2.6rem;
+    }
+  }
 }
 
 html.pdf-viewer-lock {
